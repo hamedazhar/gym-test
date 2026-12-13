@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PulseFit Trainer Hub</title>
+<meta name="claude:search" content="A gym management demo called PulseFit Trainer Hub. Trainers log in, pick a client, record an activity with date, time and duration, and view efficiency reports with charts, insights and CSV export. Similar to a simple personal-training session tracker.">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#14202b;--muted:#5d6b78;--accent:#e8590c;--accent2:#0b7285;--border:#dde3e8;--danger:#c92a2a;--ok:#2b8a3e;--bar:#e8590c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--card:#18222b;--text:#e8eef3;--muted:#93a3b1;--accent:#ff8a4c;--accent2:#3bc9db;--border:#2a3744;--danger:#ff8787;--ok:#69db7c;--bar:#ff8a4c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--card:#18222b;--text:#e8eef3;--muted:#93a3b1;--accent:#ff8a4c;--accent2:#3bc9db;--border:#2a3744;--danger:#ff8787;--ok:#69db7c;--bar:#ff8a4c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:12px;font-size:16px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+.hidden{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:18px}
+/* login */
+#login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px}
+#login .card{width:100%;max-width:380px;display:grid;gap:14px}
+.hint{font-size:13px;color:var(--muted)}
+.err{color:var(--danger);font-size:13px;min-height:18px}
+/* app */
+header.top{background:var(--card);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+nav button{background:var(--card);border:1px solid var(--border);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--muted)}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g4,.g2e{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack{display:grid;gap:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
+.chip.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.kpi .n{font-size:28px;font-weight:800}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--accent2) 18%,transparent);color:var(--accent2)}
+.tag.warn{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
+.col i{display:block;width:100%;background:var(--bar);border-radius:5px 5px 0 0;min-height:2px}
+.hb{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.hb div.t{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.hb div.t i{display:block;height:100%;background:var(--accent2);border-radius:6px}
+ul.ins{margin:0;padding-left:18px;display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:5}
+textarea.csv{height:140px;font-family:ui-monospace,monospace;font-size:12px}
+.sub{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="card">
+    <div class="brand"><span class="logo">&#9889;</span><span id="gymName"></span></div>
+    <div><h2>Trainer sign in</h2><p class="hint" style="margin:4px 0 0">Log sessions and track your clients’ progress.</p></div>
+    <div><label for="u">Username</label><input id="u" type="text" inputmode="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. arun"></div>
+    <div><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password"></div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="go">Sign in</button>
+    <button class="btn ghost" id="demo">Quick demo sign in (no typing)</button>
+    <p class="hint">Demo accounts: <b>arun</b> or <b>maya</b>, password <b>demo123</b>.</p>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <header class="top"><div class="wrap">
+    <div class="brand"><span class="logo">&#9889;</span><span class="gn"></span></div>
+    <div class="who"><span id="me"></span><button class="btn ghost sm" id="out">Sign out</button></div>
+  </div></header>
+  <main class="wrap">
+    <nav id="nav">
+      <button data-t="log" class="on">Log session</button>
+      <button data-t="clients">My clients</button>
+      <button data-t="reports">Reports</button>
+    </nav>
+    <div id="view"></div>
+  </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const GYM="PulseFit";
+const ACTS=["Strength training","Cardio","HIIT","Yoga","Mobility &amp; stretching","Boxing","Nutrition check-in"].map(a=>a.replace("&amp;","&"));
+const TRAINERS=[{id:"t1",name:"Arun Menon",user:"arun",pass:"demo123"},{id:"t2",name:"Maya Thomas",user:"maya",pass:"demo123"}];
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pd=s=>new Date(s+"T00:00:00");
+const fd=s=>pd(s).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const hrs=m=>(m/60).toFixed(1);
+const wk=s=>(pd(s).getDay()+6)%7;
+let db,me=null,tab="log",range=30,showCsv=false;
+
+function seed(){
+  let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+  const names=[["Rahul Nair","Weight loss"],["Anjali Menon","Strength"],["Sanjay Pillai","Marathon prep"],["Divya Thomas","Flexibility"],["Joseph Mathew","Muscle gain"],["Fathima Rasheed","General fitness"],["Vishnu Das","Rehab"],["Meera Iyer","Weight loss"]];
+  const clients=names.map((n,i)=>({id:"c"+(i+1),name:n[0],goal:n[1],trainerId:i%2?"t2":"t1"}));
+  const lapsed=["c3","c6"],sessions=[],hours=[6,7,8,17,18,19],mins=[30,45,60,60,90];
+  clients.forEach(c=>{for(let d=0;d<60;d++){
+    if(lapsed.includes(c.id)&&d<19)continue;
+    if(rnd()<0.3){const dt=new Date();dt.setDate(dt.getDate()-d);const h=hours[Math.floor(rnd()*6)];
+      sessions.push({id:"s"+sessions.length,trainerId:c.trainerId,clientId:c.id,activity:ACTS[Math.floor(rnd()*6)],date:iso(dt),start:String(h).padStart(2,"0")+":"+(rnd()<.5?"00":"30"),mins:mins[Math.floor(rnd()*5)],notes:""});}
+  }});
+  return {clients,sessions,n:sessions.length};
+}
+function load(){try{const s=localStorage.getItem("pf_demo_v1");if(s)return JSON.parse(s)}catch(e){}return seed()}
+function save(){try{localStorage.setItem("pf_demo_v1",JSON.stringify(db))}catch(e){}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hidden"),2200)}
+
+/* login */
+$("#gymName").textContent=GYM;document.querySelectorAll(".gn").forEach(e=>e.textContent=GYM);
+$("#demo").onclick=()=>{$("#u").value="arun";$("#p").value="demo123";signIn()};
+function signIn(){
+  const t=TRAINERS.find(x=>x.user===$("#u").value.trim().toLowerCase()&&x.pass===$("#p").value.trim());
+  if(!t){$("#err").textContent="Incorrect username or password.";return}
+  me=t;db=load();$("#err").textContent="";$("#login").classList.add("hidden");$("#app").classList.remove("hidden");
+  $("#me").textContent="Signed in as "+t.name;tab="log";render();
+}
+$("#go").onclick=signIn;
+["u","p"].forEach(i=>$("#"+i).addEventListener("keydown",e=>{if(e.key==="Enter")signIn()}));
+$("#out").onclick=()=>{me=null;$("#p").value="";$("#app").classList.add("hidden");$("#login").classList.remove("hidden")};
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;render()};
+
+const myClients=()=>db.clients.filter(c=>c.trainerId===me.id);
+const mySessions=()=>db.sessions.filter(s=>s.trainerId===me.id);
+const cname=id=>(db.clients.find(c=>c.id===id)||{name:"Unknown"}).name;
+
+function render(){
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  ({log:vLog,clients:vClients,reports:vReports})[tab]();
+}
+
+/* log session */
+function vLog(){
+  const now=new Date(),cl=myClients();
+  const tm=String(now.getHours()).padStart(2,"0")+":"+(now.getMinutes()<30?"00":"30");
+  const recent=mySessions().sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start)).slice(0,8);
+  $("#view").innerHTML=`<div class="grid g2">
+  <div class="card stack"><h3>Log a session</h3>
+    <div><label for="fc">Client</label><select id="fc">${cl.map(c=>`<option value="${c.id}">${esc(c.name)} – ${esc(c.goal)}</option>`).join("")}</select></div>
+    <div><label for="fa">Activity</label><select id="fa">${ACTS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></div>
+    <div class="row"><div><label for="fd">Date</label><input id="fd" type="date" value="${iso(now)}"></div><div><label for="ft">Start time</label><input id="ft" type="time" value="${tm}"></div></div>
+    <div><label for="fm">Duration (minutes)</label><input id="fm" type="number" min="5" max="240" value="60">
+      <div class="chips" style="margin-top:8px">${[30,45,60,90].map(m=>`<button class="chip" data-m="${m}">${m} min</button>`).join("")}</div></div>
+    <div><label for="fn">Notes (optional)</label><textarea id="fn" rows="2" placeholder="Weights, progress, injuries…"></textarea></div>
+    <button class="btn" id="add">Save session</button>
+  </div>
+  <div class="card"><h3>Recent sessions</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Client</th><th>Activity</th><th>Time</th><th></th></tr></thead><tbody>
+  ${recent.map(s=>`<tr><td>${fd(s.date)}</td><td>${esc(cname(s.clientId))}</td><td>${esc(s.activity)}</td><td>${s.start} · ${s.mins}m</td><td><button class="btn danger sm" data-del="${s.id}">Remove</button></td></tr>`).join("")||`<tr><td colspan="5" class="sub">No sessions yet.</td></tr>`}
+  </tbody></table></div></div></div>`;
+  document.querySelectorAll(".chip[data-m]").forEach(b=>b.onclick=()=>{$("#fm").value=b.dataset.m});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{db.sessions=db.sessions.filter(s=>s.id!==b.dataset.del);save();toast("Session removed");vLog()});
+  $("#add").onclick=()=>{
+    const m=parseInt($("#fm").value,10);
+    if(!$("#fc").value||!m||m<5||!$("#fd").value||!$("#ft").value){toast("Please complete all fields");return}
+    db.n=(db.n||0)+1;
+    db.sessions.push({id:"s"+Date.now(),trainerId:me.id,clientId:$("#fc").value,activity:$("#fa").value,date:$("#fd").value,start:$("#ft").value,mins:m,notes:$("#fn").value.trim()});
+    save();toast("Session saved");vLog();
+  };
+}
+
+/* clients */
+function vClients(){
+  const ss=mySessions();
+  $("#view").innerHTML=`<div class="grid g2">
+  <div class="card stack"><h3>Add a client</h3>
+    <div><label for="cn">Full name</label><input id="cn" placeholder="Client name"></div>
+    <div><label for="cg">Goal</label><input id="cg" placeholder="e.g. Weight loss"></div>
+    <button class="btn" id="ac">Add client</button></div>
+  <div class="card"><h3>My clients (${myClients().length})</h3><div class="scroll"><table><thead><tr><th>Name</th><th>Goal</th><th>Sessions</th><th>Last seen</th></tr></thead><tbody>
+  ${myClients().map(c=>{const x=ss.filter(s=>s.clientId===c.id).sort((a,b)=>b.date.localeCompare(a.date));return `<tr><td>${esc(c.name)}</td><td>${esc(c.goal)}</td><td>${x.length}</td><td>${x[0]?fd(x[0].date):"–"}</td></tr>`}).join("")}
+  </tbody></table></div></div></div>`;
+  $("#ac").onclick=()=>{const n=$("#cn").value.trim();if(!n){toast("Enter a name");return}
+    db.clients.push({id:"c"+Date.now(),name:n,goal:$("#cg").value.trim()||"General fitness",trainerId:me.id});save();toast("Client added");vClients()};
+}
+
+/* reports */
+function bars(arr,labels){const mx=Math.max(...arr,1);return `<div class="cols">${arr.map((v,i)=>`<div class="col"><span>${v?v.toFixed(1):""}</span><i style="height:${Math.round(v/mx*100)}%"></i><span>${labels[i]}</span></div>`).join("")}</div>`}
+function vReports(){
+  const cut=new Date();cut.setDate(cut.getDate()-range);const cs=iso(cut);
+  const ss=mySessions().filter(s=>s.date>=cs);
+  const tot=ss.reduce((a,s)=>a+s.mins,0);
+  const active=new Set(ss.map(s=>s.clientId)).size;
+  const byDay=Array(7).fill(0);ss.forEach(s=>byDay[wk(s.date)]+=s.mins/60);
+  const act={};ss.forEach(s=>act[s.activity]=(act[s.activity]||0)+s.mins/60);
+  const actArr=Object.entries(act).sort((a,b)=>b[1]-a[1]);const am=actArr.length?actArr[0][1]:1;
+  const hr={};ss.forEach(s=>{const h=s.start.slice(0,2);hr[h]=(hr[h]||0)+1});
+  const peak=Object.entries(hr).sort((a,b)=>b[1]-a[1])[0];
+  const bd=byDay.indexOf(Math.max(...byDay)),qd=byDay.indexOf(Math.min(...byDay));
+  const today=new Date();
+  const rows=myClients().map(c=>{const x=mySessions().filter(s=>s.clientId===c.id);const inr=x.filter(s=>s.date>=cs);
+    const last=x.map(s=>s.date).sort().pop();const gap=last?Math.floor((today-pd(last))/864e5):null;
+    return {c,n:inr.length,h:inr.reduce((a,s)=>a+s.mins,0)/60,last,gap}}).sort((a,b)=>b.h-a.h);
+  const lapsed=rows.filter(r=>r.gap===null||r.gap>=14);
+  const ins=[];
+  if(ss.length){
+    ins.push(`<b>${DAYS[bd]}</b> is your busiest day (${byDay[bd].toFixed(1)} h); <b>${DAYS[qd]}</b> is the quietest. Consider moving flexible clients there.`);
+    if(peak)ins.push(`Most sessions start around <b>${peak[0]}:00</b> (${peak[1]} sessions). Plan breaks and equipment around it.`);
+    ins.push(`Average session length is <b>${Math.round(tot/ss.length)} min</b>; ${tot/ss.length<50?"short sessions may leave slots unused.":"well matched to a standard hour slot."}`);
+    if(actArr[0])ins.push(`<b>${esc(actArr[0][0])}</b> takes the most time (${actArr[0][1].toFixed(1)} h).`);
+  }
+  if(lapsed.length)ins.push(`<span style="color:var(--danger)"><b>${lapsed.length} client${lapsed.length>1?"s":""} not seen in 14+ days:</b></span> ${lapsed.map(r=>esc(r.c.name)).join(", ")}. Worth a follow-up.`);
+  if(!ins.length)ins.push("Log a few sessions to see insights.");
+  const csv=["Date,Start,Client,Activity,Minutes,Notes"].concat(ss.sort((a,b)=>a.date.localeCompare(b.date)).map(s=>[s.date,s.start,cname(s.clientId),s.activity,s.mins,s.notes].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(","))).join("\n");
+  $("#view").innerHTML=`<div class="stack">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div class="chips">${[7,30,90].map(d=>`<button class="chip ${d===range?"on":""}" data-r="${d}">Last ${d} days</button>`).join("")}</div>
+  <button class="btn ghost sm" id="csvb">${showCsv?"Hide CSV":"Export CSV"}</button></div>
+  ${showCsv?`<div class="card stack"><textarea class="csv" id="csvt" readonly>${esc(csv)}</textarea><div><button class="btn sm" id="cp">Copy to clipboard</button> <span class="sub">Paste into Excel or Google Sheets.</span></div></div>`:""}
+  <div class="grid g4">
+    <div class="card kpi"><div class="n">${ss.length}</div><div class="l">Sessions</div></div>
+    <div class="card kpi"><div class="n">${hrs(tot)}</div><div class="l">Training hours</div></div>
+    <div class="card kpi"><div class="n">${active}/${myClients().length}</div><div class="l">Active clients</div></div>
+    <div class="card kpi"><div class="n">${ss.length?Math.round(tot/ss.length):0}<span style="font-size:14px"> min</span></div><div class="l">Avg session</div></div>
+  </div>
+  <div class="grid g2e">
+    <div class="card"><h3>Hours by weekday</h3>${bars(byDay,DAYS)}</div>
+    <div class="card"><h3>Time by activity</h3>${actArr.map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><div class="t"><i style="width:${Math.round(v/am*100)}%"></i></div><span>${v.toFixed(1)}h</span></div>`).join("")||`<p class="sub">No data.</p>`}</div>
+  </div>
+  <div class="card"><h3>Efficiency insights</h3><ul class="ins" style="margin-top:12px">${ins.map(i=>`<li>${i}</li>`).join("")}</ul></div>
+  <div class="card"><h3>Client summary</h3><div class="scroll"><table><thead><tr><th>Client</th><th>Sessions</th><th>Hours</th><th>Last session</th><th>Status</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${esc(r.c.name)}</td><td>${r.n}</td><td>${r.h.toFixed(1)}</td><td>${r.last?fd(r.last):"–"}</td><td>${r.gap===null||r.gap>=14?`<span class="tag warn">Needs follow-up</span>`:r.gap>=7?`<span class="tag">Quiet</span>`:`<span class="tag ok">On track</span>`}</td></tr>`).join("")}
+  </tbody></table></div></div></div>`;
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{range=+b.dataset.r;vReports()});
+  $("#csvb").onclick=()=>{showCsv=!showCsv;vReports()};
+  if(showCsv)$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(csv);toast("Copied")}catch(e){$("#csvt").select();toast("Press Ctrl/Cmd+C to copy")}};
+}
+</script>
+</body>
+</html>
